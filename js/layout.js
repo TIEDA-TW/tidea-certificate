@@ -118,6 +118,7 @@
   }
 
   function layoutBody(out, cfg, periodText, course, ink) {
+    if (!cfg) return;
     const width = cfg.right - cfg.left;
     const center = cfg.align === 'center';
     const indent = center ? 0 : (cfg.indent || 0);

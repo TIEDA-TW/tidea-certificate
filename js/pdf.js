@@ -35,8 +35,10 @@
   // pages: 每頁的 glyph 陣列；course: 課程設定；bgBytes: 該課程底圖 JPG
   async function buildDoc(pages, course, bgBytes, onPage) {
     const { PDFDocument } = global.PDFLib;
-    const K = Math.max(PAGE_W / course.W, PAGE_H / course.H);
-    const offX = (course.W * K - PAGE_W) / 2, offY = (course.H * K - PAGE_H) / 2;
+    const portrait = course.H > course.W;
+    const PW = portrait ? PAGE_H : PAGE_W, PH = portrait ? PAGE_W : PAGE_H;
+    const K = Math.max(PW / course.W, PH / course.H);
+    const offX = (course.W * K - PW) / 2, offY = (course.H * K - PH) / 2;
     const doc = await PDFDocument.create();
     doc.registerFontkit(fontkitCached);
     doc.setTitle('結業證書 ' + course.short); doc.setCreator('結業證書套印平台'); doc.setProducer('pdf-lib');
@@ -46,12 +48,12 @@
     const col = (h) => { let c = colCache.get(h); if (!c) { c = hexRgb(h); colCache.set(h, c); } return c; };
 
     for (let i = 0; i < pages.length; i++) {
-      const page = doc.addPage([PAGE_W, PAGE_H]);
+      const page = doc.addPage([PW, PH]);
       page.drawImage(bg, { x: -offX, y: -offY, width: course.W * K, height: course.H * K });
       for (const g of pages[i]) {
         const size = g.size * K;
         const x = g.x * K - offX;
-        const y = PAGE_H + offY - g.y * K;
+        const y = PH + offY - g.y * K;
         if (hasGlyph(g.ch)) {
           page.drawText(g.ch, { x, y, size, font, color: col(g.color) });
         } else {

@@ -161,6 +161,18 @@
       period: { style: 'cjk', pad: true, sep: '至', yr2: false },
       course: '麥塊元SDGs電競爭霸戰',
     },
+    {
+      id: 'tpe-final', label: '臺北市兒童新樂園數位設計競賽｜入圍決賽', short: '新樂園競賽入圍決賽',
+      W: 1624, H: 2296, ink: B, nameOnly: true,
+      name: { cx: 810, cy: 1032, maxW: 760, size: 130, ls3: 0.04, ls2: 0.3 },
+      course: '入圍決賽',
+    },
+    {
+      id: 'tpe-join', label: '臺北市兒童新樂園數位設計競賽｜參賽證明', short: '新樂園競賽參賽證明',
+      W: 1624, H: 2296, ink: B, nameOnly: true,
+      name: { cx: 808, cy: 1032, maxW: 900, size: 135, ls3: 0.04, ls2: 0.3 },
+      course: '參賽證明',
+    },
   ];
 
   for (const c of COURSES) {

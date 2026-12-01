@@ -115,10 +115,12 @@
   function problems(rec) {
     const p = [];
     const cs = course();
+    if (!cs.nameOnly) {
     if (!rec.unit && cs.unit) p.push('單位名稱未填');
     if (!rec.course) p.push('課程名稱未填');
     if (!rec.period) p.push(rec.rawPeriod ? '授課期程格式無法辨識' : '授課期程未填');
     if (!rec.issue) p.push(rec.rawIssue ? '發證日期格式無法辨識' : '發證日期未填');
+    }
     if (state.ready && assets.cmap) {
       const miss = [...new Set([...(rec.name + rec.unit + rec.course)].filter((ch) => ch.trim() && !assets.cmap.has(ch.codePointAt(0))))];
       if (miss.length) p.push(`「${miss.join('、')}」字型無此字，將以系統明體替代顯示`);
@@ -172,7 +174,7 @@
   }
 
   // ---------- 輸出 ----------
-  const fileBase = (rec) => ['結業證書', D.safeName(rec.unit), D.safeName(rec.course || course().short)].filter(Boolean).join('_');
+  const fileBase = (rec) => course().nameOnly ? course().short : ['結業證書', D.safeName(rec.unit), D.safeName(rec.course || course().short)].filter(Boolean).join('_');
 
   async function ensurePdfReady() {
     if (!state.ready) throw new Error('字型尚未載入完成，請稍候');
@@ -404,6 +406,7 @@
     $('unitLabel').textContent = cs.unitLabel || '單位名稱';
     $('unitHint').textContent = !cs.unit ? '此證書不印單位名稱（只用於檔名）'
       : cs.unit.tpl ? `會印成「${cs.unit.tpl.replace('{unit}', $('unitInput').value.trim() || 'XX國小')}」` : '';
+    document.querySelectorAll('.common-field').forEach((el) => el.classList.toggle('hidden', !!cs.nameOnly));
     updateParsed();
     renderList();
   }
